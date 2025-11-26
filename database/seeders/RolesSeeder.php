@@ -3,19 +3,22 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 
 class RolesSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
-        $roles = ['admin', 'staff', 'client'];
+        Role::updateOrCreate(
+            ['name' => 'admin', 'guard_name' => 'web']
+        );
 
-        foreach ($roles as $role) {
-            DB::table('roles')->updateOrInsert(
-                ['name' => $role],   // Buscar por name
-                ['name' => $role]    // Si no existe, lo crea
-            );
-        }
+        Role::updateOrCreate(
+            ['name' => 'staff', 'guard_name' => 'web']
+        );
+
+        Role::updateOrCreate(
+            ['name' => 'client', 'guard_name' => 'web']
+        );
     }
 }

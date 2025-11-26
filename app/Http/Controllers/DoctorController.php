@@ -9,7 +9,7 @@ class DoctorController extends Controller
 {
     public function index()
     {
-        $doctores = Doctor::paginate(10);
+        $doctors = Doctor::paginate(10);
         return view('doctores.index', compact('doctores'));
     }
 

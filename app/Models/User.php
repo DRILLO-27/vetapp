@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
@@ -17,6 +17,7 @@ class User extends Authenticatable
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
+    use HasRoles; // <-- MUY IMPORTANTE
 
     /**
      * The attributes that are mass assignable.
@@ -61,23 +62,5 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | RELACIONES Y MÉTODOS DE ROLES
-    |--------------------------------------------------------------------------
-    */
-
-    // Relación muchos a muchos con Role
-    public function roles()
-    {
-        return $this->belongsToMany(Role::class);
-    }
-
-    // Helper para validar si un usuario tiene un rol
-    public function hasRole($role)
-    {
-        return $this->roles()->where('name', $role)->exists();
     }
 }

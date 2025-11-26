@@ -19,7 +19,7 @@ class CitaController extends Controller
     {
         return view('citas.create', [
             'mascotas' => Mascota::all(),
-            'doctores' => Doctor::all(),
+            'doctors' => Doctor::all(),
         ]);
     }
 
@@ -47,7 +47,7 @@ class CitaController extends Controller
         return view('citas.edit', [
             'cita' => $cita,
             'mascotas' => Mascota::all(),
-            'doctores' => Doctor::all(),
+            'doctors' => Doctor::all(),
         ]);
     }
 
