@@ -10,10 +10,10 @@ class UsersSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@test.com'], // Buscar por email
+            ['email' => 'admin@test.com'], 
             [
                 'name' => 'Admin',
-                'password' => bcrypt('password123'), // pon el que quieras
+                'password' => bcrypt('password123'), 
             ]
         );
     }

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('citas', function (Blueprint $table) {
     $table->id();
     $table->foreignId('mascota_id')->constrained('mascotas')->cascadeOnDelete();
-    $table->foreignId('doctor_id')->constrained('doctores');
+    $table->foreignId('doctor_id')->constrained('doctors');
     $table->foreignId('created_by')->constrained('users');
     $table->dateTime('fecha_hora');
     $table->string('estado')->default('pendiente');

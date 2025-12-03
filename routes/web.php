@@ -23,35 +23,35 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
-/*
-|--------------------------------------------------------------------------
-| AUTHENTICATED ROUTES
-|--------------------------------------------------------------------------
-*/
+
 Route::middleware(['auth'])->group(function () {
 
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // ADMIN ONLY
+    Route::get('/doctores', [DoctorController::class, 'index'])->name('doctores.index');
+    Route::get('/mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
+    Route::get('/citas', [CitaController::class, 'index'])->name('citas.index');
+
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::resource('users', UserController::class);
     });
 
-    // ADMIN + STAFF
     Route::middleware('role:admin|staff')->group(function () {
-        Route::resource('mascotas', MascotaController::class);
-        Route::resource('doctores', DoctorController::class);
-        Route::resource('citas', CitaController::class);
+        
+        Route::resource('mascotas', MascotaController::class)->except(['index']);
+        Route::resource('doctores', DoctorController::class)->except(['index']);
+        Route::resource('citas', CitaController::class)->except(['index']);
+        
     });
 
-    // CLIENT ONLY
+
     Route::middleware('role:client')->group(function () {
         Route::get('/mis-mascotas', [MascotaController::class, 'indexClient'])->name('client.mascotas');
         Route::get('/mis-citas', [CitaController::class, 'indexClient'])->name('client.citas');
     });
 
-    // LOGOUT
+
     Route::post('/logout', [\Laravel\Fortify\Http\Controllers\AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
